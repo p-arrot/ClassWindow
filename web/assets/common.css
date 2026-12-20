@@ -1,0 +1,83 @@
+:root {
+  font: 16px/1.5 'Microsoft YaHei UI', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+  color: #161a23;
+  background: white;
+  --blue: #075feb;
+  --navy: #0c2352;
+  --green: #0fac46;
+  --red: #dc2636;
+  --edge: #dbe1eb;
+  --muted: #657082;
+  --bar: clamp(44px, 7.5vh, 70px);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing:border-box }
+body, h1, h2, p { margin:0 }
+[hidden] { display:none !important }
+body { min-height:100vh; min-width:360px }
+svg { width:1.3em; height:1.3em; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round }
+[data-icon] { display:inline-flex; flex:none }
+input, select, button { font:inherit; line-height:1.4; color:inherit; accent-color:var(--blue) }
+button, select, input[type=range], input[type=checkbox] { cursor:pointer }
+button {
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:.54em 1.38em; gap:.55em;
+  border:1px solid #b4bdca; border-radius:.47em; font-weight:600;
+  white-space:nowrap; background:white; user-select:none;
+}
+button:not(:disabled):hover { background:#f0f4fa; border-color:#a6b1c2 }
+button.active, button.primary { background:var(--blue); color:white; border-color:var(--blue) }
+button.active:hover:not(:disabled), button.primary:hover:not(:disabled) { background:#034fc9; border-color:#034fc9 }
+button:disabled { cursor:default; opacity:.5 }
+button:not(:disabled):active { filter:brightness(.94) }
+button.danger { color:var(--red); border-color:#eb4554; background:#fff7f7 }
+button.danger:hover:not(:disabled) { background:#ffe9e9; border-color:var(--red) }
+button.flat { background:transparent; border:0; padding:.34em; border-radius:.3em }
+button.link { font-weight:500; color:var(--blue); text-decoration:underline; padding-inline:.15em }
+:focus-visible { outline:3px solid #6dabff; outline-offset:2px }
+input:not([type=checkbox],[type=range]), select {
+  background:white; border:1px solid #a0acc0; border-radius:.35em;
+  padding:.32em .64em; width:100%; min-width:0; height:2.4em;
+}
+input[type=checkbox] { height:1.1em; width:1.1em; margin:0 }
+label.check { display:flex; align-items:center; gap:.56em; cursor:pointer }
+input:read-only:not([type=range],[type=checkbox]) { background:#f6f8fc; color:#536078 }
+header {
+  display:flex; align-items:center; gap:.72em; flex:none;
+  height:var(--bar); padding:0 1em; border-bottom:1px solid var(--edge);
+  font-size:clamp(16px, min(2.1vw, 3vh), 26px); color:#111720; user-select:none;
+}
+header .logo {
+  width:1.8em; height:1.8em; color:white; background:var(--blue);
+  align-items:center; justify-content:center; border-radius:.37em;
+}
+header .logo svg { stroke-width:1.5; width:1.45em; height:1.45em }
+header .close:hover:not(:disabled) { background:var(--red); color:white }
+header .flat { display:flex; align-items:center; justify-content:center; font-size:.86em; padding:.35em }
+header .separator { width:1px; height:1.15em; background:#b5bdcb }
+.spacer { flex:1 }
+body:not(.desktop) [data-window], body:not(.desktop) .desktop-only { display:none }
+header strong { white-space:nowrap }
+.sheet { display:flex; flex-direction:column; background:white }
+.sheet header { background:#f6f8fc; font-size:1.08rem; height:3rem }
+.sheet form { padding:1.42em 1.85em; display:flex; flex-direction:column; gap:.85em; flex:1 }
+.sheet h1 { font-size:1.65em; color:var(--navy); line-height:1.25 }
+.field { display:grid; grid-template-columns:7em minmax(0,1fr); align-items:center; gap:1em; width:100% }
+.actions { display:flex; justify-content:flex-end; align-items:center; gap:.7em; margin-top:auto; padding-top:.75em }
+.actions button { min-width:6em }
+.actions button.link { margin-right:auto; text-align:left; min-width:0 }
+.dot { display:inline-block; flex:none; height:.72em; width:.72em; background:currentColor; border-radius:50% }
+#toast {
+  position:fixed; top:calc(var(--bar) + 10px); left:50%; transform:translateX(-50%);
+  z-index:10; padding:.7em 1.3em; border-radius:10px; background:#12274b;
+  color:white; box-shadow:0 8px 28px #142b4a26; width:max-content; max-width:92%;
+  pointer-events:none; text-align:center; font-size:.95rem;
+}
+#toast.error { background:#8e2235 }
+@media (max-width:540px), (max-height:440px) {
+  .sheet form { padding:.85em 1em; gap:.65em }
+  .sheet { font-size:14px }
+  .actions { gap:.4em }
+  .actions button { padding:.4em .9em; min-width:5em }
+}
+

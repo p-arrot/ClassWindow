@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>教室端设置</title>
+  <link rel="stylesheet" href="assets/common.css">
+  <link rel="stylesheet" href="room/settings.css">
+  <script type="module" src="room/classroom.js"></script>
+</head>
+<body class="sheet">
+<header>
+  <span class="logo" data-icon="panes"></span><strong id="title">教室端设置</strong>
+  <div class="spacer"></div>
+  <button class="flat close" id="close" data-icon="close" aria-label="关闭"></button>
+</header>
+<form id="pairForm" hidden>
+  <label class="field">服务器 IP<input id="pairIp" placeholder="192.168.1.100" spellcheck="false" required maxlength="15"></label>
+  <label class="field">端口<input id="pairPort" type="number" min="1" max="65535" value="443" required></label>
+  <label class="field">教室门牌号<input id="pairRoom" required maxlength="48" placeholder="301"></label>
+  <label class="field">一次性配对码<input id="pairCode" required type="password" autocomplete="off" maxlength="12" pattern="[A-Fa-f0-9]{12}" title="请输入 12 位配对码"></label>
+  <label class="check"><input id="consent" type="checkbox" required>已获授权并告知教室人员</label>
+  <div class="actions"><button type="submit" class="primary" id="pairSave">配对并保存</button></div>
+</form>
+<form id="settingsForm" hidden>
+  <h2><span data-icon="hierarchy"></span>连接设置</h2>
+  <div class="server-row">
+    <label class="field">服务器 IP<input id="address" required maxlength="15" spellcheck="false"></label>
+    <label>端口<input id="port" type="number" min="1" max="65535" required></label>
+  </div>
+  <label class="field">教室门牌号<input id="room" required maxlength="48"></label>
+  <h2><span data-icon="monitor"></span>音视频设备</h2>
+  <div class="device">
+    <label for="camera"><span data-icon="camera"></span>摄像头</label>
+    <select id="camera"></select><button id="testCamera" type="button">测试</button>
+  </div>
+  <div class="device">
+    <label for="mic"><span data-icon="mic"></span>麦克风</label>
+    <select id="mic"></select><button id="testMic" type="button">测试</button>
+  </div>
+  <div class="device">
+    <label for="speaker"><span data-icon="speaker"></span>扬声器</label>
+    <select id="speaker"></select><button id="testSpeaker" type="button">测试</button>
+  </div>
+  <div id="test" hidden>
+    <video id="preview" autoplay playsinline muted hidden></video>
+    <span id="testLabel"></span>
+    <meter id="meter" min="0" max="1" value="0" hidden></meter>
+  </div>
+  <div class="switches">
+    <label>开机自启<input id="autoStart" type="checkbox" role="switch"></label>
+    <label>断线重连<input id="autoReconnect" type="checkbox" role="switch"></label>
+  </div>
+  <div class="actions">
+    <button id="check" type="button">测试连接</button>
+    <div class="spacer"></div>
+    <button id="cancel" type="button">取消</button>
+    <button id="classSave" type="submit" class="primary">保存</button>
+  </div>
+</form>
+<audio id="remoteAudio" autoplay></audio>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

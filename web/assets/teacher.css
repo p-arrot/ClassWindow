@@ -1,0 +1,91 @@
+body { display:flex; flex-direction:column; min-width:320px; height:100vh; color:var(--navy) }
+@supports (height:100dvh) {
+  body { height:100dvh; min-height:100dvh }
+}
+main { display:flex; flex:1; min-height:0; justify-content:center; overflow:auto; position:relative }
+section { width:100%; margin:auto; flex:none }
+#liveInfo, #title-online, .room-status, #roomPill, .camera-off, footer, .home-actions, #toolbar,
+.volume, .video-tools, #voiceInfo { display:flex; align-items:center }
+#liveInfo { gap:.9em; font-weight:500 }
+#title-online { color:var(--muted); gap:.5em; font-weight:600 }
+.connected #title-online, .connected #voiceInfo .dot, .registered footer [data-icon] { color:var(--green) }
+#title-room { overflow:hidden; text-overflow:ellipsis; max-width:24vw; white-space:nowrap }
+#titlebar { gap:.9em }
+body[data-page="settingsPage"] #close { display:inline-flex }
+.sheet { max-width:700px; color:#191e25; font-size:clamp(16px, min(3.3vw, 3.5vh), 22px) }
+.sheet form { gap:.7em; padding-block:1.2em }
+.sheet .field { grid-template-columns:5.4em minmax(0,1fr); font-weight:500 }
+.sheet h1 { font-weight:800; margin-bottom:.08em }
+.sheet input:not([type=checkbox]), .sheet select { height:2.1em; border-color:#929eaf }
+.sheet .check { margin-block:.24em; font-size:.95em }
+#login { font-size:1.1em; padding-block:.48em }
+#teacherForm { min-height:min(17em, 80vh); gap:1em }
+#idle, #voice { display:flex; flex-direction:column; justify-content:center; align-items:center; height:100% }
+#idle { padding:0 3%; min-height:320px }
+.classroom-art { width:min(46vw, 69vh); min-height:0; height:46vh; object-fit:contain; margin:auto 0 0 }
+.room-status { justify-content:center; gap:.6em; width:100%; font-size:clamp(26px, min(5.2vw,7.4vh), 78px); margin-top:2vh }
+#room-name, #audioRoom { margin:0; font-weight:800; font-size:1em; line-height:1.25; max-width:65%; white-space:nowrap; text-overflow:ellipsis; overflow:hidden }
+#roomPill { gap:.46em; font-size:max(14px,.46em); padding:.18em .74em; color:#647286; background:#f0f3f8; border-radius:2em; font-weight:700; white-space:nowrap }
+#roomPill.available { color:#09a53a; background:#ddfbe3 }
+.camera-off { margin-top:1.5vh; color:#707b8a; font-size:clamp(14px,min(2.17vw,3.2vh),34px); gap:.45em }
+.home-actions { justify-content:center; font-size:clamp(17px,min(2.7vw,4vh),42px); gap:1.12em; margin:5vh 0 auto }
+.home-actions button { padding:.58em .85em; width:9.1em; font-weight:700; border-width:1.5px }
+footer { margin-top:3vh; border-top:1px solid var(--edge); width:100%; flex:none; height:var(--bar);
+  color:#333b49; font-size:clamp(13px,min(1.6vw,2.5vh),24px); gap:.6em }
+footer [data-icon] { color:#68758b }
+#server-ip { margin-left:auto; color:#5b6470 }
+#live { display:flex; flex-direction:column; height:100%; background:white; padding:0 2px }
+.video-wrap { flex:1; min-height:0; position:relative; overflow:hidden; border-radius:1.1vw; background:#101b2c }
+#remoteVideo { display:block; width:100%; height:100%; object-fit:contain }
+.video-tools { position:absolute; bottom:0; right:0; width:100%; justify-content:flex-end; gap:.86em; color:white;
+  font-size:clamp(14px, min(1.95vw, 3.2vh), 28px); padding:2.8em .8em .58em;
+  background:linear-gradient(transparent,rgba(0,0,0,.56)); pointer-events:none }
+.video-tools > * { pointer-events:auto }
+#quality { background:transparent; border:0; width:auto; padding:.18em; cursor:pointer }
+#quality option { background:white; color:#172234 }
+#fullscreen:hover { background:#ffffff38 }
+#toolbar { gap:.78em; flex:none; justify-content:space-between; height:clamp(70px, 12.6vh, 125px);
+  padding:0 min(1.75em,2vw); font-size:clamp(15px,min(2.05vw, 3.5vh), 32px); color:#202b40 }
+#toolbar button:not(.flat) { height:2.58em; padding:0 1em; font-weight:700; gap:.46em; border-width:1.5px }
+#ptt { min-width:12.6em; touch-action:none }
+#toolbar #ptt.active { background:#cb3042; border-color:#cb3042 }
+#duplex { min-width:8.3em }
+#hangup { margin-left:auto; min-width:6.2em }
+kbd { font:500 .72em 'Microsoft YaHei UI',sans-serif; border:1.5px solid; padding:.04em .36em; border-radius:.28em }
+.volume { flex:1; gap:.45em; min-width:60px; margin-right:auto; max-width:22% }
+.volume input { width:100%; min-width:30px; margin:0 }
+.volume button { flex:none }
+#play { position:absolute; left:50%; transform:translateX(-50%); top:15px }
+#voice { min-height:350px; gap:1.8vh; font-size:clamp(16px,min(3.5vw,4.7vh),26px); padding:1em }
+.wave { padding:.85em; background:#daeaff; border-radius:50%; color:var(--blue) }
+.wave svg { width:3.3em; height:3.3em }
+#voiceInfo { gap:.6em; color:#182233 }
+#voiceInfo .dot { color:var(--muted) }
+#duration { font-variant-numeric:tabular-nums }
+#voice .volume { flex:none; margin:.3em 0; width:18em; max-width:88% }
+#voice .home-actions { margin:.48em 0 0; font-size:1em; max-width:100% }
+#voice button:not(.flat) { width:10.4em }
+#voice #audioRoom { font-size:2em; max-width:96% }
+@media (max-width:740px) {
+  #titlebar { gap:.32em; padding:0 .52em }
+  #toolbar { gap:.35em }
+  #toolbar button:not(.flat) { padding:0 .6em; min-width:0 }
+  #toolbar kbd { display:none }
+  #voice .home-actions button { width:auto; padding-inline:.72em }
+}
+@media (max-width:540px) {
+  [data-page="live"] #brand, #liveInfo .separator { display:none }
+  .home-actions { gap:.52em }
+  .home-actions button { width:auto; padding:.68em .8em }
+  #toolbar { flex-wrap:wrap; justify-content:center; height:auto; padding:.4em }
+  #toolbar .volume { min-width:96%; max-width:96%; order:-1; flex:none; margin:0 }
+  #toolbar button:not(.flat) { font-size:14px; flex:1 }
+  .sheet .field { grid-template-columns:4.1em 1fr }
+}
+@media (max-width:375px) {
+  .home-actions { font-size:15px }
+  #toolbar button:not(.flat) { gap:.24em; padding:0 .3em }
+  .sheet form { padding-inline:.7em }
+  .actions button { padding-inline:.6em }
+}
+

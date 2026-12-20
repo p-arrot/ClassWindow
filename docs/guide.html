@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>班级电子窗口 · 部署及使用说明</title>
+<style>
+@page { size: A4; margin:0 }
+* {box-sizing:border-box}
+body { margin:0; color:#162a44; font:14.5px/1.58 "Microsoft YaHei","Microsoft YaHei UI",sans-serif }
+section {width:210mm; height:296.8mm; break-after:page; padding:14mm 17mm 17mm; position:relative; background:white}
+section:last-child { break-after:auto }
+header,footer {display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:13px;letter-spacing:.5px}
+header {border-bottom:1px solid #cedcee;padding-bottom:12px}
+header b {color:#075feb;font-size:16px}
+footer {position:absolute;bottom:11mm;left:17mm;right:17mm;padding-top:10px;border-top:1px solid #cedcee;color:#637991;font-size:12px}
+footer b {color:#095ed8;letter-spacing:2px}
+h1,h2,p,pre {margin:0}
+h1 {font-size:32px;line-height:1.32;margin:19px 0 8px;color:#0c2352;letter-spacing:.5px}
+h2 {color:#0f376b;font-size:19px;line-height:1.45;margin:16px 0 6px}
+h2 span {color:#075feb;font:700 19px Arial; margin-right:12px}
+p+p {margin-top:7px}
+.intro {font-size:15.5px;color:#445e78;line-height:1.6;margin-bottom:16px}
+table {width:100%;border-collapse:collapse;text-align:left;font-size:14px;line-height:1.48}
+th,td {border-bottom:1px solid #d8e3f2;padding:8px 10px;vertical-align:top}
+th {background:#eff5ff;color:#144990;font-weight:700}
+td:first-child {font-weight:600;white-space:nowrap;color:#17365d}
+code,pre {font:13.6px/1.45 Consolas,"Microsoft YaHei",monospace}
+code {color:#0d50ac}
+pre {background:#eef4fb;padding:9px 13px;margin:8px 0;border-left:3px solid #5283c7;white-space:pre-wrap;overflow-wrap:anywhere}
+a {color:#075acd;text-decoration:underline}
+.note {margin-top:14px;padding:10px 14px;background:#edf5ff;border-radius:7px;color:#143e71;font-size:14px}
+.caution {background:#fff6e6;color:#794512}
+.detail,figcaption {font-size:12.6px;line-height:1.65;color:#526d8d}
+.detail {margin-top:9px}
+figure {margin:0}
+figcaption {text-align:center;margin-top:5px}
+img {max-width:100%;border:1px solid #d7e2f2;display:block;border-radius:6px}
+.spread {display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:16px 0 14px}
+.split {display:grid;grid-template-columns:45% 1fr;gap:20px;align-items:center;margin:15px 0}
+.split h2:first-child{margin:0 0 6px}
+.small td,.small th {padding:7px 9px}
+.compact {font-size:13.8px;line-height:1.49}
+.compact td,.compact th {padding:6px 8px;font-size:13.5px}
+.compact code {font-size:13px}
+.compact .note {font-size:13px}
+.compact h1 {margin-bottom:15px}
+.compact h2 {margin-top:14px}
+</style></head>
+<body>
+<section>
+<header><b>班级电子窗口</b><span>部署及使用说明　 /　Windows x64　1.0.0</span></header>
+<h1>先让服务器上线，再接入白板</h1>
+<p class="intro">适用于一名教师和一间教室。服务器、白板和教师设备都在校园网内，通话不需要公网服务。同一时间只允许一场连接。</p>
+<div class="split">
+<figure><img src="screenshots/idle.png"><figcaption>教师端待机页 · 图中为本机测试地址</figcaption></figure>
+<div><h2>部署顺序</h2>
+<p><b>01</b>　服务器设置固定内网 IP，安装并初始化。</p>
+<p><b>02</b>　在白板和教师电脑上核对、信任证书。</p>
+<p><b>03</b>　白板完成一次性配对，测试三个设备。</p>
+<p><b>04</b>　教师登录，检查画面、收音与喊话。</p>
+<p class="detail">第 2 页说明证书操作，第 3、4 页说明两端使用。第 5 页供管理员排查故障和维护。</p></div>
+</div>
+<h2>安装包放在哪台机器</h2>
+<table><tr><th>安装包</th><th>目标系统</th><th>启动方式</th></tr>
+<tr><td>ClassWindow-Server-Setup.exe</td><td>Windows Server 2012 x64</td><td>系统服务延迟自启</td></tr>
+<tr><td>ClassWindow-Classroom-Setup.exe</td><td>西沃白板 Win10 x64</td><td>当前用户登录后自启</td></tr>
+<tr><td>ClassWindow-Teacher-Setup.exe</td><td>教师电脑 Win11 x64</td><td>手动打开</td></tr></table>
+<p class="detail">浏览器页面随服务端安装。两台客户端需 Microsoft Edge WebView2 Evergreen x64，缺少时请由管理员提前准备<a href="https://learn.microsoft.com/zh-cn/microsoft-edge/webview2/concepts/distribution">微软独立安装包</a>。服务器需具备 <a href="https://learn.microsoft.com/zh-cn/cpp/windows/universal-crt-deployment">Universal CRT</a>，无需 WebView2。</p>
+<h2>只向校内获准设备开放端口</h2>
+<table class="small"><tr><th>服务器入站</th><th>用途和检查方法</th></tr>
+<tr><td>TCP 443</td><td>HTTPS 页面、登录与 WSS 信令。若另选端口，两端和防火墙都要改。</td></tr>
+<tr><td>UDP 3478</td><td>校内 STUN / TURN。两端都需允许相应出站流量和返回数据。</td></tr>
+<tr><td>UDP 50000–50049</td><td>中转媒体端口。按会话分配，空闲时服务器没有常驻的中转监听。</td></tr></table>
+<p class="detail">安装包不修改防火墙。禁止公网端口映射。直连受阻时会尝试校内中转，若客户端到服务器的 UDP 也被封锁，本版没有 TCP 媒体后备通道。</p>
+<div class="note caution"><b>上线前</b>　先取得学校授权并告知教室人员。Windows Server 2012 已于 2026 年 10 月 13 日结束<a href="https://learn.microsoft.com/windows-server/get-started/extended-security-updates-overview">扩展安全更新</a>。建议放在受控网段，先完成第 5 页的实机验收，再用于日常工作。</div>
+<footer><span>校内试用　 /　准备与网络</span><b>01　/　05</b></footer></section>
+<section>
+<header><b>班级电子窗口</b><span>管理员　 /　首次安装</span></header>
+<h1>初始化服务器，校验公钥证书</h1>
+<p class="intro">示例服务器地址为 192.168.1.100。实际部署请用分配给服务器网卡的固定内网 IPv4，三台机器先校准系统时间。</p>
+<h2><span>01</span>以管理员身份运行服务端安装包</h2>
+<p>依次填写本机 IP、HTTPS 端口、教室门牌号和白板上显示的教师姓名。端口按回车采用 443。建议门牌号使用简短名称，例如 301。为固定账号 <code>teacher</code> 设置至少 12 位的独立密码，输入两次，输入时不回显。</p>
+<p>等待控制台显示服务已运行。记下访问地址、<code>CA_SHA256</code> 和 <code>PAIR_CODE</code>。12 位配对码只能用一次，30 分钟后失效。过期时按第 5 页重新签发，无需重装。</p>
+<h2><span>02</span>只分发下面的公钥证书</h2>
+<pre>C:\ProgramData\ClassWindow-Server\ClassWindow-CA.cer</pre>
+<p>把该文件和发布目录中的 <code>Trust-ClassWindow.ps1</code> 放入白板及教师电脑各自的同一临时文件夹。在服务器控制台独立核对 64 位指纹。<b>server.pem 含服务器私钥，数据库含凭据记录，两者都应留在服务器受保护的目录内。</b></p>
+<h2><span>03</span>分别用白板、教师的日常 Windows 账号执行</h2>
+<p>在上述临时文件夹打开 PowerShell。将第一行引号内的占位文字替换为服务器显示的指纹。先校验，确认输出 Verified 后再执行最后一行，按系统提示确认。</p>
+<pre>$fp = '替换为服务器显示的64位CA_SHA256'
+$ca = '.\ClassWindow-CA.cer'
+.\Trust-ClassWindow.ps1 -Certificate $ca -Fingerprint $fp
+.\Trust-ClassWindow.ps1 -Certificate $ca -Fingerprint $fp -Install</pre>
+<p class="detail">脚本默认只核对证书内容，带 -Install 才会申请加入当前用户的“受信任的根证书颁发机构”。如学校策略禁止脚本或导入，请由网管核验后统一分发。指纹不一致时立即停止。不要忽略浏览器证书警告。</p>
+<h2><span>04</span>从两台客户端分别确认能访问</h2>
+<pre>https://192.168.1.100/healthz</pre>
+<p>浏览器应在无证书警告的情况下返回 <code>{"ok":true}</code>。如选用 8443，地址写成 <code>https://192.168.1.100:8443/healthz</code>。访问同一地址去掉 <code>/healthz</code> 即可打开教师登录页。</p>
+<div class="note">非默认网段请先核对地址。程序只接受 10.x.x.x、172.16–31.x.x、192.168.x.x 等私有 IPv4。截图里的 127.0.0.1 指向设备自身，跨电脑部署不可照抄。</div>
+<footer><span>校内试用　 /　服务器与信任</span><b>02　/　05</b></footer></section>
+<section>
+<header><b>班级电子窗口</b><span>教室　 /　西沃白板</span></header>
+<h1>完成配对，确认白板能收音和放音</h1>
+<p class="intro">用日常上课的 Windows 账号安装教室端。首次运行填写与服务端一致的地址、端口和门牌号，再输入一次性配对码。确认已获授权并完成告知后，点击「配对并保存」。</p>
+<div class="spread">
+<figure><img src="screenshots/pair.png"><figcaption>首次配对 · 示例未填写配对码</figcaption></figure>
+<figure><img src="screenshots/devices.png"><figcaption>教室端设置 · 选择实际连接的设备</figcaption></figure>
+</div>
+<h2>依次测试三项设备</h2>
+<table class="small"><tr><th>设备</th><th>正常现象</th><th>异常时先检查</th></tr>
+<tr><td>摄像头</td><td>能看到教室预览和右上角状态条</td><td>镜头遮挡、其他软件占用、系统相机权限</td></tr>
+<tr><td>麦克风</td><td>在教室说话时，音量条随声音变化</td><td>系统输入设备、静音键、桌面应用权限</td></tr>
+<tr><td>扬声器</td><td>白板扬声器播放约 1 秒测试音</td><td>选择正确的输出设备，检查功放和音量</td></tr></table>
+<h2>保存设置后回到托盘</h2>
+<p>保留「开机自启」和「断线重连」，点击「测试连接」后保存。右键任务栏通知区域的小图标，可进入系统设置、测试设备、重新连接或退出。关闭设置窗后，已配对程序留在托盘。</p>
+<div class="note"><b>上课时</b>　待机不采集。连接时右上角显示教师姓名、设备状态和「结束」。教室可随时结束。锁屏会断开，解锁后回到待机。自启发生在该用户登录后，程序不会改动白板原有登录方式。</div>
+<footer><span>校内试用　 /　配对与设备</span><b>03　/　05</b></footer></section>
+<section>
+<header><b>班级电子窗口</b><span>教师　 /　Windows 与浏览器</span></header>
+<h1>查看教室、按住喊话或语音通话</h1>
+<p class="intro">打开教师端，输入服务器内网 IP（非默认端口写成 IP:端口）。也可直接在 Edge 或 Chrome 打开服务器 HTTPS 地址。使用 <code>teacher</code> 和初始化时设置的密码登录。</p>
+<div class="spread">
+<figure><img src="screenshots/idle.png"><figcaption>在线时选择查看教室或语音通话</figcaption></figure>
+<figure><img src="screenshots/voice.png"><figcaption>纯语音时可静音、调节音量或断开</figcaption></figure>
+</div>
+<h2>根据需要选择操作</h2>
+<table><tr><th>操作</th><th>实际效果</th></tr>
+<tr><td>查看教室</td><td>白板无需再次点击接听。教师看到并听到教室，自己的麦克风默认关闭。首次授权后可再按住喊话。</td></tr>
+<tr><td>按住喊话</td><td>按住按钮或空格键说话，松开停止。切换画质后请先点击画面再用空格。</td></tr>
+<tr><td>持续通话</td><td>保持视频并打开教师麦克风。点击「停止通话」关闭麦克风，仍可查看教室。</td></tr>
+<tr><td>语音通话</td><td>从首页进入，接通后尝试开启双向语音，教室摄像头保持关闭。点击「麦克风静音」停止向教室发声。</td></tr>
+<tr><td>音量与画质</td><td>音量控制教师端播放声音。默认目标 720P，网络不稳可切换至 360P。实际清晰度取决于设备和网络。双击视频切换全屏。</td></tr>
+<tr><td>断开</td><td>结束整场通话。教师窗口失焦或页面转入后台时停止向教室发声，视频连接可能仍在，离开前请主动点「断开」。</td></tr></table>
+<h2>登录与隐私</h2>
+<p>首页右上角齿轮可换麦克风、扬声器或退出登录。教师登录凭据有效期为 12 小时。仅在个人设备使用「记住登录状态」，共用电脑请退出登录。没有录音、录像、截图存档或回放功能。</p>
+<div class="note"><b>听不到声音时</b>　先看是否有「点击播放教室声音」提示，检查音量与输出设备。建议教师佩戴耳机。如果两台设备在同一个房间，先调低音量再测试，避免回声。</div>
+<footer><span>校内试用　 /　日常操作</span><b>04　/　05</b></footer></section>
+<section class="compact">
+<header><b>班级电子窗口</b><span>管理员　 /　维护与验收</span></header>
+<h1>出现异常时，先检查哪一端</h1>
+<table class="small"><tr><th>现象</th><th>处理方法</th></tr>
+<tr><td>服务启动失败</td><td>检查本机 IP、端口占用、Universal CRT 和数据目录下的 startup-errors.log。</td></tr>
+<tr><td>证书告警</td><td>检查签发地址、时钟、有效期和当前用户的信任状态，按第 2 页核对。</td></tr>
+<tr><td>白板离线</td><td>确认白板已登录、未锁屏，托盘正常。两端检查 /healthz，核对门牌号。点击「重新连接」。凭据失效时需重新配对。</td></tr>
+<tr><td>一直连接中</td><td>确认教室未在测试设备，摄像头未占用，检查两端到服务器的 UDP 端口。账号显示使用中时，先结束另一台设备的通话。</td></tr>
+<tr><td>登录或配对受限</td><td>等待 1 分钟再试。白板凭据有效期 365 天，换机请签发新码撤销旧设备。</td></tr></table>
+<h2>常用维护命令</h2>
+<p>服务器上打开管理员 PowerShell，先进入安装目录，再按需选择一条命令。</p>
+<pre>Set-Location "$env:ProgramFiles\ClassWindow\Server"</pre>
+<table class="small"><tr><td><code>Get-Service ClassWindow</code></td><td>查看服务状态，正常状态为 Running。</td></tr>
+<tr><td><code>.\ClassWindow-Server.exe pair</code></td><td>撤销旧白板，签发新的 30 分钟一次性码。</td></tr>
+<tr><td><code>.\ClassWindow-Server.exe password</code></td><td>重新设置教师密码，使已有教师登录失效。</td></tr>
+<tr><td><code>.\ClassWindow-Server.exe renew</code></td><td>生成新根证书和服务端证书。按下方步骤操作。</td></tr></table>
+<p class="detail">服务端证书有效期 365 天。先执行 Stop-Service ClassWindow 并备份数据目录，执行 renew，再运行 <code>Start-Service ClassWindow</code>。按第 2 页重新分发证书并核对指纹，验证成功后由管理员按旧指纹移除旧信任。服务启动失败时先检查日志。</p>
+<h2>数据与升级</h2>
+<p>配置、私钥、数据库位于 <code>%ProgramData%\ClassWindow-Server</code>。连接和认证事件保留约 30 天。客户端在 <code>%LocalAppData%\ClassWindow</code> 保存用户配置。升级前退出两端并备份，卸载保留数据。退役时另行撤销授权、移除专用证书并按校方规定清理数据。</p>
+<h2>现场验收记录</h2>
+<p>□ 三台设备重启后，服务、白板自动上线，教师端手动打开。<br>
+□ 西沃全屏授课时能看到状态条并结束通话，设备占用、拔插和断网后可恢复。<br>
+□ 不同网段下检查画面和语音，验证中转，记录首帧、喊话延迟、回声及 8 小时稳定性。</p>
+<div class="note">本版使用回环网络与模拟设备完成联调。首帧 3 秒内、延迟 300 毫秒内是现场测试目标。目标系统的安装、升级、卸载和真实设备效果仍需现场确认。</div>
+<footer><span>校内试用　 /　日常维护</span><b>05　/　05</b></footer></section>
+</body></html>

@@ -1,0 +1,45 @@
+body.sheet { min-height:100vh; font-size:clamp(15px, min(3vw, 2.9vh), 20px) }
+.sheet header { font-size:1.22em; height:2.95em; background:white }
+.sheet header .logo { font-size:.9em }
+.sheet form { padding:1em 1.5em 1.08em; gap:.76em }
+.field { grid-template-columns:6.6em minmax(0,1fr); gap:.66em }
+.sheet input:not([type=checkbox]), .sheet select { height:2.35em; border:1px solid #b9c3d3; border-radius:.4em; background:white }
+h2 { font-size:1.06em; font-weight:700; color:var(--navy); display:flex; gap:.55em; align-items:center }
+h2::after { content:""; flex:1; height:1px; margin-left:.3em; background:var(--edge) }
+.sheet .server-row { display:grid; grid-template-columns:minmax(0,1fr) 10em; gap:1em }
+.server-row label:nth-child(2) { display:flex; align-items:center; gap:.6em; white-space:nowrap }
+.server-row input[type=number] { max-width:7.4em }
+label + h2 { margin-top:.52em }
+.device { display:grid; align-items:center; grid-template-columns:6.6em minmax(0,1fr) 4.7em; gap:.66em }
+.device label { display:flex; gap:.62em; align-items:center }
+.device label [data-icon] { color:var(--navy) }
+.device button { color:var(--blue); padding:.45em; border-color:#acb9d1 }
+.device button.testing { background:#fcebec; border-color:#d64451; color:var(--red) }
+#test { display:flex; align-items:center; justify-content:center; gap:.8em; color:var(--navy); font-size:.9em }
+#preview { width:8em; max-height:5em; border-radius:.5em; background:#172336 }
+#meter { height:1.7em; flex:1 }
+.switches { border-block:1px solid var(--edge); display:flex; padding:1em 0; gap:4em; margin:.4em 0 0 }
+.switches label { display:flex; align-items:center; gap:1em; cursor:pointer }
+.switches input {
+  appearance:none; height:1.48em; width:2.72em; background:#a7b3c4; border-radius:2em;
+  display:grid; align-items:center; padding:.18em;
+}
+.switches input::after {
+  content:""; display:block; width:1.12em; height:1.12em;
+  background:white; border-radius:50%; box-shadow:0 1px 4px #15253634; transition:transform .12s;
+}
+.switches input:checked { background:var(--blue) }
+.switches input:checked::after { transform:translateX(1.24em) }
+#pairForm { padding:1.55em 1.82em; gap:.94em }
+#pairForm .field { grid-template-columns:7.25em minmax(0,1fr) }
+#pairForm .check { margin-top:.65em }
+#settingsForm .actions { padding-top:.35em }
+#check { font-weight:500; padding:.54em .9em }
+@media (max-width:480px), (max-height:565px) {
+  .sheet form, #pairForm { padding:.82em; gap:.55em }
+  .sheet .server-row { gap:.6em; grid-template-columns:minmax(0,1fr) 8em }
+  .switches { gap:2em; padding:.7em 0 }
+  .switches label { gap:.6em }
+  .actions button { min-width:4em }
+}
+

@@ -1,0 +1,15 @@
+{
+  "bind": "192.168.1.100",
+  "https_port": 443,
+  "turn_enabled": true,
+  "turn_port": 3478,
+  "turn_relay_port_min": 50000,
+  "turn_relay_port_max": 50049,
+  "room": "301",
+  "teacher_username": "teacher",
+  "teacher_display_name": "王老师",
+  "certificate": "server.pem",
+  "private_key": "server.pem",
+  "data_dir": "data",
+  "web_root": "C:/Program Files/ClassWindow/Server/web"
+}
